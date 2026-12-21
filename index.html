@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeling portfolio</title>
+<meta name="claude:search" content="A fashion model's portfolio website with an editorial hero, a full-length photo, recent runway and portrait work, a grid of front, profile and back digitals, a measurements card with cm and inch units, experience, and booking contact. Stark black and white editorial look with a red accent, like a model agency comp card or lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--panel:light-dark(#f4f4f4,#171717);--red:light-dark(#d7141e,#ff4a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;line-height:1.05;margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.logo{font-family:"Bodoni Moda",serif;font-size:22px;font-style:italic;text-decoration:none}
+nav{display:flex;gap:clamp(12px,2.4vw,32px);overflow-x:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0;flex:none}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,860px);border-bottom:1px solid var(--line)}
+.hero .text{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero h1{font-size:clamp(56px,10vw,148px);letter-spacing:-.02em;line-height:.92}
+.hero h1 em{display:block}
+.hero p{font-size:17px;max-width:30em;color:var(--mute);margin:0}
+.facts{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:16px;gap:14px clamp(24px,4vw,56px)}
+.facts b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(22px,2.6vw,32px)}
+.facts span{font-size:14px;color:var(--mute)}
+.hero .ph{min-height:420px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);text-decoration:none;font-size:15px;background:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.btn.solid:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* photos */
+.ph{position:relative;overflow:hidden;background:#ececec;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero .ph img{position:absolute;inset:0}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.head h2{font-size:clamp(36px,5vw,52px)}
+.head p{margin:6px 0 0;color:var(--mute)}
+
+/* recent */
+.recent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.recent figure{margin:0}
+.recent figcaption{padding-top:10px;font-size:15px;color:var(--mute)}
+.recent figcaption b{color:var(--ink);font-weight:500}
+.recent .ph{display:block;aspect-ratio:3/4}
+.recent .ph img{transition:transform .5s}
+.recent .ph:hover img{transform:scale(1.03)}
+
+/* digitals */
+.digi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.digi figure{margin:0}
+.digi .ph{aspect-ratio:2/3}
+.digi figcaption{padding-top:10px;font-size:15px;color:var(--mute)}
+/* stats */
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);align-items:start}
+.unit{display:inline-flex;border:1px solid var(--ink);margin-top:20px}
+.unit button{min-height:44px;padding:0 18px;border:0;background:none;font-size:15px}
+.unit button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.grid div{padding:20px 12px 20px 0;border-bottom:1px solid var(--line)}
+.grid span{font-size:14px;color:var(--mute)}
+.grid b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(26px,3.4vw,42px);line-height:1.1}
+.grid b.r{color:var(--red)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.about .ph{aspect-ratio:4/5}
+.about blockquote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 28px}
+.about p{max-width:36em}
+.exp{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ink)}
+.exp li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.exp span{color:var(--mute)}
+.exp b{font-weight:500}
+.exp i{font-style:normal;color:var(--red);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* contact */
+.contact{background:#0d0d0d;color:#f2f2f2}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.contact h2{font-size:clamp(48px,8vw,112px);line-height:.95}
+.contact h2 em{color:#ff4a4f}
+.rows div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #333}
+.rows span{color:#a8a8a8}.rows .ig{color:#f2f2f2}
+.rows a{text-decoration:none}.rows a:hover{color:#ff4a4f}
+.copy{margin-top:24px;border-color:#f2f2f2;color:#f2f2f2}
+footer{background:#0d0d0d;color:#8a8a8a;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #262626;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:820px){
+ .hero,.stats,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .ph{order:-1;min-height:62vh}
+ .digi,.recent{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){nav a:nth-child(n+4){display:none}.exp li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.recent .ph img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top">Abhirami Arjun</a>
+ <nav class="scroll"><a href="#recent">Recent work</a><a href="#digitals">Digitals</a><a href="#stats">Measurements</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="text">
+  <div>
+   <h1>Abhirami <em>Arjun</em></h1>
+  </div>
+  <p>Editorial, commercial and runway model based in Kochi, Kerala. Available for campaigns, lookbooks, shows and travel across India.</p>
+  <div class="cta"><a class="btn solid" href="#contact">Book Abhirami</a><a class="btn" href="#digitals">View digitals</a></div>
+  <div class="facts" id="facts"></div>
+ </div>
+ <figure class="ph"><img src="images/front.webp" alt="Full-length front digital in a black tank top and grey denim shorts against a white studio wall"></figure>
+</section>
+
+<section class="band" id="recent"><div class="wrap">
+ <div class="head">
+  <div><h2>Recent work</h2><p>Shows and shoots from September to December 2026.</p></div>
+  <a class="btn" href="https://www.instagram.com/abhirami.official/">More on Instagram</a>
+ </div>
+ <div class="recent" id="work"></div>
+</div></section>
+
+<section class="band" id="digitals" style="background:var(--panel)"><div class="wrap">
+ <div class="head">
+  <div><h2>Digitals</h2><p>Natural light, minimal makeup, no retouching.</p></div>
+ </div>
+ <div class="digi" id="digi"></div>
+</div></section>
+
+<section class="band" id="stats"><div class="wrap stats">
+ <div>
+  <h2 style="font-size:clamp(36px,5vw,52px)">Measurements</h2>
+  <p style="color:var(--mute);max-width:24em">Recorded in inches; centimetres are rounded. Full tailoring measurements available on request.</p>
+  <div class="unit" role="group" aria-label="Units"><button id="in" aria-pressed="true">inches</button><button id="cm" aria-pressed="false">cm</button></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="about" style="border-top:1px solid var(--line)"><div class="wrap about">
+ <figure class="ph"><img src="images/profile-left.webp" alt="Profile digital facing left, hair in a high bun"></figure>
+ <div>
+  <blockquote>Runway, editorial and traditional wear, from Kochi.</blockquote>
+  <p>Abhirami Arjun is a model based in Kochi, Kerala, working across runway, editorial and commercial shoots. Recent work includes walking the Touché Gold &amp; Diamonds show at the Mall of Travancore, and a run of shoots around Kochi, from moody studio editorials and black‑and‑white street portraits to traditional wear in green and gold.</p>
+  <p>She is equally at home in classic Kerala styling and contemporary fashion, brings a calm, natural presence to camera, and is available for campaigns, lookbooks, shows and travel across India.</p>
+  <h3 style="font-size:24px;margin-top:28px">Available for</h3>
+  <ul class="exp" id="exp" style="margin-top:12px"></ul>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2>Let’s make <em>pictures.</em></h2>
+ <div>
+  <div class="rows">
+   <div><span>Based in</span><b>Kochi, Kerala, India</b></div>
+   <div><span>Email</span><a href="mailto:abhiramiarjun129@gmail.com">abhiramiarjun129@gmail.com</a></div>
+   <div><span>Instagram</span><span class="ig"><a href="https://www.instagram.com/abhirami.official/">@abhirami.official</a> · <a href="https://www.instagram.com/abhiramiabhi129/">@abhiramiabhi129</a></span></div>
+  </div>
+  <button class="btn copy" id="copy">Copy email</button>
+ </div>
+</div></section>
+</main>
+<footer><span>© 2026 Abhirami Arjun</span><span>Kochi, Kerala, India</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+// data (sample)
+const digis=[['front','Front, full length'],['profile-left','Profile, left'],['profile-right','Profile, right'],['back','Back, full length']];
+// recorded in inches, height in cm
+const stats=[['Height',142,'cm'],['Bust',28.5],['Waist',24.5],['Hips',31],['Shoulder width',16],['Sleeve length',21],['Dress length',48],['Hair','Black']];
+const exp=[['Editorial','Magazine and fashion stories'],['Commercial','Brand campaigns and e‑commerce'],['Runway','Fashion shows and showrooms'],['Beauty','Skin, hair and jewellery'],['Lookbooks','Seasonal collections for designers']];
+
+// facts in hero
+const facts=[['142 cm','Height'],['28½·24½·31″','Bust · waist · hips'],['Kochi','Kerala, India']];
+$('facts').innerHTML=facts.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+// recent work: [image, title, detail, post]
+const work=[
+ ['ig-runway','Runway','Touché Gold & Diamonds show, Mall of Travancore · Sep 2026','Dcv7eh7iDeS'],
+ ['recent-1','Portrait session','Black ruched dress · Dec 2026','Dg7i-3uiNC8'],
+ ['ig-gingham','Golden hour','Gingham dress, Kochi · Oct 2026','Dd8w_w7iAhm'],
+ ['ig-traditional','Traditional wear','Green and gold, Kochi · Sep 2026','DdRNm-wCAJ3'],
+ ['ig-mono','Black and white','Street portrait, Kochi · Sep 2026','DdWX-GxCL6U'],
+ ['ig-plaid','After dark','Plaid skirt, Kochi · Oct 2026','De7EEJAiF5J'],
+ ['ig-black','All black','Outdoor look, Kochi · Oct 2026','DeRrZs2CLYZ'],
+ ['recent-2','Portrait session','Warm light · Dec 2026','Dg7i-3uiNC8']
+];
+$('work').innerHTML=work.map(([f,t,d,p])=>`<figure><a class="ph" href="https://www.instagram.com/p/${p}/"><img src="images/${f}.jpg" alt="${t}: ${d}" loading="lazy"></a><figcaption><b>${t}</b> · ${d}</figcaption></figure>`).join('');
+
+// digitals
+$('digi').innerHTML=digis.map(([f,c])=>`<figure><div class="ph"><img src="images/${f}.webp" alt="${c} digital" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
+
+// measurements
+let unit='in';try{unit=localStorage.getItem('mp-unit')||'in'}catch(e){}
+const inch=v=>Math.floor(v)+(v%1?'½':'')+'″';
+const drawStats=()=>{
+ $('grid').innerHTML=stats.map(([l,v,t],i)=>{
+  let out;
+  if(typeof v==='string')out=v;
+  else if(t==='cm')out=unit==='cm'?v+' cm':`${Math.floor(v/2.54/12)}′${Math.round(v/2.54%12)}″`;
+  else out=unit==='cm'?Math.round(v*2.54)+' cm':inch(v);
+  return `<div><span>${l}</span><b${i===0?' class="r"':''}>${out}</b></div>`;
+ }).join('');
+ $('cm').setAttribute('aria-pressed',unit==='cm');$('in').setAttribute('aria-pressed',unit==='in');
+};
+const setUnit=u=>{unit=u;try{localStorage.setItem('mp-unit',u)}catch(e){}drawStats()};
+$('cm').onclick=()=>setUnit('cm');$('in').onclick=()=>setUnit('in');
+drawStats();
+
+// experience
+$('exp').innerHTML=exp.map(([c,w])=>`<li><b>${c}</b><span>${w}</span></li>`).join('');
+
+// copy email
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText('abhiramiarjun129@gmail.com');$('copy').textContent='Copied'}catch(e){$('copy').textContent='abhiramiarjun129@gmail.com'}
+ setTimeout(()=>$('copy').textContent='Copy email',2000);
+};
+}
+</script>
+</body>
+</html>
